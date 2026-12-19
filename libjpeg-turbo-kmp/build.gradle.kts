@@ -391,6 +391,7 @@ fun registerNativeBuildTasks(targetName: String) {
             helpersDir.resolve("CMakeLists.txt"),
             helpersDir.resolve("jpeg_kmp_helpers.c"),
             helpersDir.resolve("jpeg_kmp_helpers.h"),
+            helpersDir.resolve("glibc_compat.c"),
         )
         inputs.file(libturbojpegLib)
         outputs.file(mergedLib)

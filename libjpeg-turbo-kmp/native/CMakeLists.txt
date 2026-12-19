@@ -49,6 +49,12 @@ target_include_directories(jpeg_kmp_helpers PRIVATE
     ${JPEG_TURBO_SOURCE_DIR}/src
 )
 
+# Linux: provide __isoc23_sscanf for binaries linked against older glibc
+# (including Kotlin/Native's bundled sysroot).
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_sources(jpeg_kmp_helpers PRIVATE glibc_compat.c)
+endif()
+
 set(TURBOJPEG_KMP_MERGED "${TURBOJPEG_KMP_OUTPUT_DIR}/libturbojpeg-kmp.a")
 
 add_custom_command(

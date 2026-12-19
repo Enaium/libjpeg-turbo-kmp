@@ -170,6 +170,7 @@ val buildJniLibrary = tasks.register<Exec>("buildJniLibrary") {
         jniSourceDir.resolve("turbojpeg_jni.c"),
         helpersDir.resolve("jpeg_kmp_helpers.c"),
         helpersDir.resolve("jpeg_kmp_helpers.h"),
+        helpersDir.resolve("glibc_compat.c"),
     )
     inputs.dir(jpegSourceDir)
     outputs.file(File(nativeOutputDir, libFile))

@@ -227,6 +227,10 @@ Secrets: `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `SIGNING_KEY`
 - Android JNI is built with the NDK from any host; the NDK also ships ninja.
   Do not pass the host JDK's JNI include dirs for Android (`ANDROID_JNI=ON`
   uses the self-contained NDK `jni.h`).
+- Linux builds compile `native/glibc_compat.c` into the helper archive (and
+  into the JNI `.so`) to provide `__isoc23_sscanf`. libjpeg-turbo built on
+  glibc >= 2.38 redirects `sscanf` (jmemmgr.c) to that symbol, which neither
+  Kotlin/Native's bundled glibc 2.19 sysroot nor older runtime glibc provide.
 - AndroidNative klibs are built against `ANDROID_PLATFORM=android-21` to match
   Kotlin/Native's `*-linux-android21-clang` target sysroot; android-24 emits
   references to `stderr` and `__fread_chk` that do not exist in the API 21

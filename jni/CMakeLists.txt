@@ -48,6 +48,10 @@ add_library(jpeg_jni SHARED
     ${JPEG_TURBO_KMP_DIR}/native/jpeg_kmp_helpers.c
 )
 
+if(UNIX AND NOT APPLE AND NOT ANDROID)
+    target_sources(jpeg_jni PRIVATE ${JPEG_TURBO_KMP_DIR}/native/glibc_compat.c)
+endif()
+
 target_include_directories(jpeg_jni PRIVATE
     ${JPEG_TURBO_KMP_DIR}/native
     ${TURBOJPEG_INCLUDE_DIR}
