@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>libjpeg-turbo-kmp encode demo (wasm)</title>
+</head>
+<body>
+<pre id="output">Running… (output is printed to the browser console)</pre>
+<script type="importmap">
+{
+    "imports": {
+        "@enaium/libjpeg-turbo-kmp": "./node_modules/@enaium/libjpeg-turbo-kmp/libjpeg_kmp_glue.js"
+    }
+}
+</script>
+<script type="module">
+    import { initLibJpegKmp } from '@enaium/libjpeg-turbo-kmp';
+    await initLibJpegKmp();
+    await import('./libjpeg-turbo-kmp-examples-encode.mjs');
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+package = turbojpeg
+headers = jpeg_kmp_helpers.h
+headerFilter = jpeg_kmp_helpers.h
+linkerOpts.linux = -lm
+linkerOpts.android = -lm
